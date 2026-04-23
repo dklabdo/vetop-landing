@@ -1,0 +1,143 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 18px 0;
+  transition: all 0.4s ease;
+}
+
+.scrolled {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 4px 30px rgba(0, 84, 84, 0.08);
+  padding: 12px 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logoText {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.logoVet {
+  color: #005454;
+}
+
+.logoTop {
+  background: linear-gradient(135deg, #21C1D6, #2ECC71);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  flex: 1;
+  justify-content: center;
+}
+
+.link {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #336666;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 50px;
+  transition: all 0.2s;
+}
+
+.link:hover {
+  background: rgba(33, 193, 214, 0.1);
+  color: #005454;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  margin-left: auto;
+}
+
+.burgerLine {
+  display: block;
+  width: 24px;
+  height: 2.5px;
+  background: #005454;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.line1Open { transform: translateY(7.5px) rotate(45deg); }
+.line2Open { opacity: 0; transform: scaleX(0); }
+.line3Open { transform: translateY(-7.5px) rotate(-45deg); }
+
+@media (max-width: 900px) {
+  .links {
+    position: fixed;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    padding: 20px 0 30px;
+    border-bottom: 1px solid rgba(33,193,214,0.15);
+    transform: translateY(-110%);
+    opacity: 0;
+    transition: all 0.35s ease;
+    pointer-events: none;
+    z-index: 99;
+    gap: 2px;
+    justify-content: flex-start;
+    box-shadow: 0 8px 30px rgba(0,84,84,0.08);
+  }
+
+  .links.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .link {
+    font-size: 1.05rem;
+    padding: 12px 30px;
+  }
+
+  .actions { display: none; }
+  .burger { display: flex; }
+}

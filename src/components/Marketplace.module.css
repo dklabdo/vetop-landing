@@ -1,0 +1,241 @@
+.marketplace {
+  background: linear-gradient(180deg, white 0%, #f0fbfb 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.catFilter {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.catBtn {
+  background: white;
+  border: 1.5px solid rgba(33,193,214,0.2);
+  color: #336666;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 8px 22px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.catBtn:hover {
+  border-color: #21C1D6;
+  color: #21C1D6;
+}
+
+.catBtnActive {
+  background: linear-gradient(135deg, #2ECC71, #21C1D6);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 4px 16px rgba(33,193,214,0.3);
+}
+
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 60px;
+}
+
+.productCard {
+  background: white;
+  border-radius: 20px;
+  padding: 24px 20px;
+  border: 1.5px solid rgba(33,193,214,0.1);
+  box-shadow: 0 4px 20px rgba(0,84,84,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.productCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0,84,84,0.1);
+  border-color: rgba(33,193,214,0.25);
+}
+
+.productBadge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: linear-gradient(135deg, #2ECC71, #21C1D6);
+  color: white;
+  font-weight: 700;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  border-radius: 50px;
+}
+
+.discountBadge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #e74c3c;
+  color: white;
+  font-weight: 800;
+  font-size: 0.7rem;
+  padding: 3px 10px;
+  border-radius: 50px;
+}
+
+.productImage {
+  width: 100%;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f0fbfb 0%, #e8f8f5 100%);
+  border-radius: 14px;
+  padding: 12px;
+  margin: 4px 0;
+  overflow: hidden;
+}
+
+.productImg {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  transition: transform 0.4s ease;
+}
+
+.productCard:hover .productImg {
+  transform: scale(1.08);
+}
+
+.productName {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #003535;
+  line-height: 1.3;
+}
+
+.productCat {
+  font-size: 0.75rem;
+  color: #21C1D6;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.price {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #003535;
+}
+
+.originalPrice {
+  font-size: 0.8rem;
+  color: #bbb;
+  text-decoration: line-through;
+}
+
+.addBtn {
+  background: rgba(33,193,214,0.08);
+  border: 1.5px solid rgba(33,193,214,0.2);
+  color: #21C1D6;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 9px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  margin-top: 8px;
+}
+
+.addBtn:hover {
+  background: linear-gradient(135deg, #2ECC71, #21C1D6);
+  color: white;
+  border-color: transparent;
+  transform: translateY(-2px);
+}
+
+.addBtnActive {
+  background: linear-gradient(135deg, #2ECC71, #21C1D6);
+  color: white;
+  border-color: transparent;
+}
+
+/* Trust badges */
+.trustBadges {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding: 40px;
+  background: white;
+  border-radius: 24px;
+  border: 1.5px solid rgba(33,193,214,0.12);
+  box-shadow: 0 4px 24px rgba(0,84,84,0.06);
+}
+
+.trustBadge {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.trustIcon {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+}
+
+.trustTitle {
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #003535;
+  margin-bottom: 2px;
+}
+
+.trustDesc {
+  font-size: 0.78rem;
+  color: #669999;
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .productGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .trustBadges {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .productGrid {
+    grid-template-columns: 1fr;
+  }
+  .trustBadges {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+}
