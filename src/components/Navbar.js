@@ -28,7 +28,7 @@ export default function Navbar() {
   return (
     <nav className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`}>
       <div className={styles.container}>
-        <a href="#hero" className={styles.logo}>
+        <a href="/" className={styles.logo}>
           <PawLogo />
          
         </a>

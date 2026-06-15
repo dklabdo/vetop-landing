@@ -86,17 +86,7 @@ export default function Marketplace() {
         </div>
 
         {/* Category filters */}
-        <div className={styles.catFilter}>
-          {categories.map((c) => (
-            <button
-              key={c}
-              className={`${styles.catBtn} ${activecat === c ? styles.catBtnActive : ''}`}
-              onClick={() => setActiveCat(c)}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
+        
 
         {/* Product grid */}
         <div className={styles.productGrid}>

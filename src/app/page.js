@@ -21,7 +21,6 @@ export default function Home() {
         <Blog />
         <Testimonials />
         <Pricing />
-        <Download />
       </main>
       <Footer />
     </>

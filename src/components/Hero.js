@@ -79,12 +79,10 @@ export default function Hero() {
           </p>
 
           <div className={`${styles.ctas} animate-fade-up delay-300`} style={{ opacity: 0, animationFillMode:'forwards' }}>
-            <a href="#download" className="btn-primary">
-              <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{verticalAlign:'middle',marginRight:4}}><rect x="5" y="2" width="14" height="20" rx="2" /><path d="M12 18h.01" /></svg>Télécharger l'app</span>
+            <a href="/download" className="btn-primary">
+              <span>Télécharger l'app</span>
             </a>
-            <a href="#services" className="btn-outline">
-              <span>Découvrir →</span>
-            </a>
+           
           </div>
 
           {/* Stats */}

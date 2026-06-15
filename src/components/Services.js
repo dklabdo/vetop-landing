@@ -42,15 +42,7 @@ const services = [
     features: ['Photos & services', 'Prix par nuit', 'Paiement sécurisé', 'Suivi en temps réel'],
     badge: 'Nouveau',
   },
-  {
-    iconEl: icons.monitor('#2ECC71'),
-    color: '#f0fdf4',
-    accent: '#2ECC71',
-    title: 'Consultation En Ligne',
-    desc: 'Consultez un vétérinaire depuis chez vous. Idéal pour les urgences légères ou les questions courantes.',
-    features: ['Vidéo consultation', 'Chat sécurisé', 'Ordonnances digitales', 'Suivi médical'],
-    badge: '24/7',
-  },
+  
   {
     iconEl: icons.book('#F39C12'),
     color: '#fef9e7',
