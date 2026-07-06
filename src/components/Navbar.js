@@ -47,7 +47,7 @@ export default function Navbar() {
           <a href="#contact" className="btn-outline" style={{ padding: '10px 22px', fontSize: '0.9rem' }}>
             <span>Connexion</span>
           </a>
-          <a href="#download" className="btn-primary" style={{ padding: '10px 22px', fontSize: '0.9rem' }}>
+          <a href="/download" className="btn-primary" style={{ padding: '10px 22px', fontSize: '0.9rem' }}>
             <span>Télécharger</span>
           </a>
         </div>
