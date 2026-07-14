@@ -21,6 +21,7 @@ export default function Navbar() {
     { label: 'Services', href: '#services' },
     { label: 'Vétérinaires', href: '#vets' },
     { label: 'Marketplace', href: '#marketplace' },
+    { label: 'Guide', href: '/guide' },
     { label: 'Blog', href: '#blog' },
     { label: 'Tarifs', href: '#pricing' },
   ];
