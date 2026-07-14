@@ -1,0 +1,162 @@
+.page {
+    padding: 140px 0 80px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #fdfbf7 0%, var(--white) 100%);
+}
+
+.pageInner {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.pageLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    background: rgba(91, 45, 142, 0.08);
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--purple);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.pageTitle {
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: var(--dark);
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+}
+
+.lastUpdated {
+    font-size: 0.88rem;
+    color: var(--gray-500);
+    margin-bottom: 48px;
+}
+
+.section {
+    margin-bottom: 40px;
+}
+
+.sectionTitle {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--gray-100);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sectionIcon {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    background: rgba(232, 169, 35, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.paragraph {
+    font-size: 0.95rem;
+    color: var(--gray-700);
+    line-height: 1.8;
+    margin-bottom: 16px;
+}
+
+.list {
+    margin: 12px 0 16px 8px;
+}
+
+.listItem {
+    font-size: 0.95rem;
+    color: var(--gray-700);
+    line-height: 1.8;
+    padding: 6px 0;
+    padding-left: 20px;
+    position: relative;
+}
+
+.listItem::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 14px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--purple));
+}
+
+.highlight {
+    background: linear-gradient(135deg, rgba(232, 169, 35, 0.06), rgba(91, 45, 142, 0.06));
+    border: 1px solid rgba(232, 169, 35, 0.12);
+    border-radius: var(--radius-md);
+    padding: 20px 24px;
+    margin: 16px 0;
+}
+
+.highlightText {
+    font-size: 0.92rem;
+    color: var(--gray-700);
+    line-height: 1.7;
+}
+
+.contactSection {
+    margin-top: 48px;
+    background: var(--dark);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    color: var(--white);
+    text-align: center;
+}
+
+.contactTitle {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.contactDesc {
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 24px;
+}
+
+.contactEmail {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--white);
+    border-radius: var(--radius-full);
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all var(--transition-base);
+    box-shadow: var(--shadow-gold);
+}
+
+.contactEmail:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(232, 169, 35, 0.45);
+}
+
+@media (max-width: 768px) {
+    .pageTitle {
+        font-size: 2rem;
+    }
+
+    .contactSection {
+        padding: 28px;
+    }
+}
