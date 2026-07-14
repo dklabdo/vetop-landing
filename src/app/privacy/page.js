@@ -38,12 +38,12 @@ function page() {
                         Introduction
                     </h2>
                     <p className={styles.paragraph}>
-                        Welcome to Resolu (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;). We are committed to protecting your
+                        Welcome to vetop (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;). We are committed to protecting your
                         personal information and your right to privacy. This Privacy Policy explains what
                         information we collect, how we use it, and what rights you have in relation to it.
                     </p>
                     <p className={styles.paragraph}>
-                        By using the Resolu mobile application (&quot;App&quot;) and website, you agree to the
+                        By using the vetop mobile application (&quot;App&quot;) and website, you agree to the
                         collection and use of information in accordance with this policy.
                     </p>
                 </div>
@@ -119,7 +119,7 @@ function page() {
                             <strong>For legal reasons:</strong> When required by law, regulation, or legal process
                         </li>
                         <li className={styles.listItem}>
-                            <strong>For safety:</strong> To protect the rights, property, or safety of Resolu, our users,
+                            <strong>For safety:</strong> To protect the rights, property, or safety of vetop, our users,
                             or the public
                         </li>
                     </ul>
