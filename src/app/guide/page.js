@@ -5,6 +5,7 @@ import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import styles from "./guide.module.css";
 import { useLanguage } from "../../i18n/LanguageContext";
+import { QRCodeSVG } from "qrcode.react";
 
 /* ──────────────────────────────────────────────
    Structural data (images only — text comes from i18n)
@@ -13,141 +14,143 @@ import { useLanguage } from "../../i18n/LanguageContext";
 // Images keyed by category id, then slide index
 const SLIDE_IMAGES = {
   overview: [
-    ["/product/Group 1171275951.png", "/product/Group 1171275952.png", "/product/Group 1171275953.png"],
+    [
+      "/product/Group 1171275951.png",
+      "/product/Group 1171275952.png",
+      "/product/Group 1171275953.png",
+    ],
     ["/product/iPhone 16 - 19.png"],
   ],
-  onboarding: [
-    ["/product/Frame 1171275804.png"],
-    [], [], [], [],
-  ],
-  'account-recovery': [[],],
+  onboarding: [["/product/Frame 1171275804.png"], [], [], [], []],
+  "account-recovery": [[]],
   marketplace: [
     ["/product/Frame 1171275789.png"],
     ["/product/Frame 1171275790.png"],
   ],
-  veterinarian: [
-    [],
-    [],
-    ["/product/Frame 1171275792.png"],
-    [],
-  ],
-  home: [
-    ["/product/Frame 1171275798.png"],
-    ["/product/Frame 1171275799.png"],
-  ],
+  veterinarian: [[], [], ["/product/Frame 1171275792.png"], []],
+  home: [["/product/Frame 1171275798.png"], ["/product/Frame 1171275799.png"]],
   community: [[], []],
   adoption: [
     ["/product/Frame 1410103540.png"],
     ["/product/Frame 1410103541.png"],
   ],
-  'web-platform': [
+  "web-platform": [
     ["/product/appointement-management-1.svg"], // wide
     [],
     [],
-    ["/product/customer-management-1.svg"],    // wide
-    ["/product/customer-management-2.svg"],    // wide
-    ["/product/customer-management-3.svg"],    // wide
-    ["/product/customer-management-4.svg"],    // wide
+    ["/product/customer-management-1.svg"], // wide
+    ["/product/customer-management-2.svg"], // wide
+    ["/product/customer-management-3.svg"], // wide
+    ["/product/customer-management-4.svg"], // wide
     [],
     [],
     [],
     [],
     [],
-    ["/product/customer-management-7.svg"],    // wide
+    ["/product/customer-management-7.svg"], // wide
     [],
   ],
 };
 
 // Wide slides (desktop screenshots)
 const WIDE_SLIDES = {
-  'web-platform': new Set([0, 3, 4, 5, 6, 12]),
+  "web-platform": new Set([0, 3, 4, 5, 6, 12]),
 };
 
 // Slide numbers
 const SLIDE_NUMBERS = {
   overview: [null, null],
-  onboarding: ['14', '15', '16', '17', '18'],
-  'account-recovery': ['19'],
-  marketplace: ['01', '02'],
-  veterinarian: ['03', '04', '06', '07'],
-  home: ['08', '09'],
-  community: ['10', '11'],
-  adoption: ['12', '13'],
-  'web-platform': ['20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31', '32'],
+  onboarding: ["14", "15", "16", "17", "18"],
+  "account-recovery": ["19"],
+  marketplace: ["01", "02"],
+  veterinarian: ["03", "04", "06", "07"],
+  home: ["08", "09"],
+  community: ["10", "11"],
+  adoption: ["12", "13"],
+  "web-platform": [
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+  ],
 };
 
 const test = [
-       { decisions: [
-          "Soft teal accents, rounded forms, and pet-led imagery create warmth without losing professionalism.",
-          "Each path is structured around obvious actions, fast scanning, and minimal friction.",
-          "Services, transactions, and engagement all live inside one coherent product experience.",
-        ],
-        why: "Vetop brings together onboarding, community tools, veterinary discovery, pet adoption, and commerce inside one calm, modern interface system.",
-        mockup:
-          'Mobile app screens shown side by side — Home feed (with "Adopt a Pet" / "Lost & Found" quick actions and community posts), Lost & Found list, and a Veterinarian details/map view.',
-        images: [
-          "/product/Group 1171275951.png",
-          "/product/Group 1171275952.png",
-          "/product/Group 1171275953.png",
-        ],
-        pillars: [
-          {
-            icon: "💚",
-            title: "Care & Trust",
-            desc: "Soft teal accents, rounded forms, and pet-led imagery create warmth without losing professionalism.",
-          },
-          {
-            icon: "✨",
-            title: "Clear UX Flows",
-            desc: "Each path is structured around obvious actions, fast scanning, and minimal friction.",
-          },
-          {
-            icon: "🏢",
-            title: "Business-Ready",
-            desc: "Services, transactions, and engagement all live inside one coherent product experience.",
-          },
-        ],
-      } ,
+  {
+    decisions: [
+      "Soft teal accents, rounded forms, and pet-led imagery create warmth without losing professionalism.",
+      "Each path is structured around obvious actions, fast scanning, and minimal friction.",
+      "Services, transactions, and engagement all live inside one coherent product experience.",
+    ],
+    why: "Vetop brings together onboarding, community tools, veterinary discovery, pet adoption, and commerce inside one calm, modern interface system.",
+    mockup:
+      'Mobile app screens shown side by side — Home feed (with "Adopt a Pet" / "Lost & Found" quick actions and community posts), Lost & Found list, and a Veterinarian details/map view.',
+    images: [
+      "/product/Group 1171275951.png",
+      "/product/Group 1171275952.png",
+      "/product/Group 1171275953.png",
+    ],
+    pillars: [
       {
-        number: null,
-        title: "Consistency across very different feature types",
-        decisions: [
-          "Four persistent tabs (Home, Veterinarian, Products, Pets) keep the ecosystem unified.",
-          "Search bars, tags, and CTA buttons repeat predictably across features.",
-          "Big imagery and white space balance dense information.",
-          "Teal highlights provide immediate clarity during tasks.",
-        ],
-        why: "What makes Vetop feel premium is not one screen — it is the repeatable system of cards, search bars, buttons, chips, tabs, and large-image modules.",
-        mockup:
-          "Products catalog, Lost & Found list, Veterinarian profile with calendar/time picker, and an Account Setup form — shown together to illustrate shared components across features.",
-        images: ["/product/iPhone 16 - 19.png"],
-        table: [
-          {
-            element: "Navigation",
-            description:
-              "Four persistent tabs (Home, Veterinarian, Products, Pets) keep the ecosystem unified.",
-          },
-          {
-            element: "Components",
-            description:
-              "Search bars, tags, and CTA buttons repeat predictably.",
-          },
-          {
-            element: "Content Rhythm",
-            description:
-              "Big imagery and white space balance dense information.",
-          },
-          {
-            element: "Selection States",
-            description:
-              "Teal highlights provide immediate clarity during tasks.",
-          },
-        ],
+        icon: "💚",
+        title: "Care & Trust",
+        desc: "Soft teal accents, rounded forms, and pet-led imagery create warmth without losing professionalism.",
       },
-    
-  
+      {
+        icon: "✨",
+        title: "Clear UX Flows",
+        desc: "Each path is structured around obvious actions, fast scanning, and minimal friction.",
+      },
+      {
+        icon: "🏢",
+        title: "Business-Ready",
+        desc: "Services, transactions, and engagement all live inside one coherent product experience.",
+      },
+    ],
+  },
+  {
+    number: null,
+    title: "Consistency across very different feature types",
+    decisions: [
+      "Four persistent tabs (Home, Veterinarian, Products, Pets) keep the ecosystem unified.",
+      "Search bars, tags, and CTA buttons repeat predictably across features.",
+      "Big imagery and white space balance dense information.",
+      "Teal highlights provide immediate clarity during tasks.",
+    ],
+    why: "What makes Vetop feel premium is not one screen — it is the repeatable system of cards, search bars, buttons, chips, tabs, and large-image modules.",
+    mockup:
+      "Products catalog, Lost & Found list, Veterinarian profile with calendar/time picker, and an Account Setup form — shown together to illustrate shared components across features.",
+    images: ["/product/iPhone 16 - 19.png"],
+    table: [
+      {
+        element: "Navigation",
+        description:
+          "Four persistent tabs (Home, Veterinarian, Products, Pets) keep the ecosystem unified.",
+      },
+      {
+        element: "Components",
+        description: "Search bars, tags, and CTA buttons repeat predictably.",
+      },
+      {
+        element: "Content Rhythm",
+        description: "Big imagery and white space balance dense information.",
+      },
+      {
+        element: "Selection States",
+        description: "Teal highlights provide immediate clarity during tasks.",
+      },
+    ],
+  },
 
-  
   {
     id: "onboarding",
     label: "Onboarding",
@@ -715,21 +718,27 @@ const SUMMARY_INDEX = [
    Category icons (fixed, not translated)
    ────────────────────────────────────────────── */
 const CATEGORY_ICONS = {
-  overview: '🏠',
-  onboarding: '🚀',
-  'account-recovery': '🔑',
-  marketplace: '🛒',
-  veterinarian: '🩺',
-  home: '📱',
-  community: '🤝',
-  adoption: '🐾',
-  'web-platform': '🖥️',
+  overview: "🏠",
+  onboarding: "🚀",
+  "account-recovery": "🔑",
+  marketplace: "🛒",
+  veterinarian: "🩺",
+  home: "📱",
+  community: "🤝",
+  adoption: "🐾",
+  "web-platform": "🖥️",
 };
 
 /* ──────────────────────────────────────────────
    SlideCard component
    ────────────────────────────────────────────── */
-function SlideCard({ slide, whyLabel, decisionsLabel, sysElemLabel, sysDescLabel }) {
+function SlideCard({
+  slide,
+  whyLabel,
+  decisionsLabel,
+  sysElemLabel,
+  sysDescLabel,
+}) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
 
@@ -813,7 +822,6 @@ function SlideCard({ slide, whyLabel, decisionsLabel, sysElemLabel, sysDescLabel
             <div className={styles.whyLabel}>{whyLabel}</div>
             <div className={styles.whyText}>{slide.why}</div>
           </div>
-
         </div>
 
         {/* Side image (mobile screenshots) */}
@@ -890,10 +898,10 @@ export default function GuidePage() {
   const { t } = useLanguage();
 
   // Get translated categories and merge with structural image/number data
-  const translatedCategories = t('guide.categories_data') || [];
+  const translatedCategories = t("guide.categories_data") || [];
   const CATEGORIES = translatedCategories.map((cat) => ({
     ...cat,
-    icon: CATEGORY_ICONS[cat.id] || '📄',
+    icon: CATEGORY_ICONS[cat.id] || "📄",
     slides: (cat.slides || []).map((slide, si) => ({
       ...slide,
       number: (SLIDE_NUMBERS[cat.id] || [])[si] || null,
@@ -902,7 +910,7 @@ export default function GuidePage() {
     })),
   }));
 
-  const SUMMARY_INDEX = t('guide.summary_index') || [];
+  const SUMMARY_INDEX = t("guide.summary_index") || [];
 
   // Scroll-spy: detect which section is in view
   useEffect(() => {
@@ -935,7 +943,7 @@ export default function GuidePage() {
 
     return () => observers.forEach((o) => o.disconnect());
   }, []);
-
+  const apkUrl = "https://drive.google.com/file/d/1lKmryW79NQZOZr2D5SChyyMMC4iwiQ0I/view?usp=sharing"
   // Back to top button visibility
   useEffect(() => {
     const onScroll = () => setShowBackToTop(window.scrollY > 600);
@@ -954,38 +962,42 @@ export default function GuidePage() {
 
       {/* ── Hero ────────────────────────────────── */}
       <section className={styles.hero}>
-        <div className={styles.heroBg}>
-         
-        </div>
+        <div className={styles.heroBg}></div>
         <div className={styles.heroOverlay} />
         <div className={styles.heroBlob1} />
         <div className={styles.heroBlob2} />
 
         <div className={styles.heroContent}>
           <h1 className={styles.heroTitle}>
-            {t('guide.heroTitle1')} <span className={styles.heroTitleAccent}>{t('guide.heroTitle2')}</span>
+            {t("guide.heroTitle1")}{" "}
+            <span className={styles.heroTitleAccent}>
+              {t("guide.heroTitle2")}
+            </span>
           </h1>
-          <p className={styles.heroSubtitle}>
-            {t('guide.heroSubtitle')}
-          </p>
+          <p className={styles.heroSubtitle}>{t("guide.heroSubtitle")}</p>
+          <div className="w-[200px] mx-auto bg-red-500 h-[200px]  ">
+            <QRCodeSVG value={apkUrl} size={200}  level="H" includeMargin />
+          </div>
           <div className={styles.heroStats}>
             <div className={styles.heroStat}>
               <div className={styles.heroStatNumber}>32+</div>
-              <div className={styles.heroStatLabel}>{t('guide.screens')}</div>
+              <div className={styles.heroStatLabel}>{t("guide.screens")}</div>
             </div>
             <div className={styles.heroStat}>
               <div className={styles.heroStatNumber}>9</div>
-              <div className={styles.heroStatLabel}>{t('guide.categories')}</div>
+              <div className={styles.heroStatLabel}>
+                {t("guide.categories")}
+              </div>
             </div>
             <div className={styles.heroStat}>
               <div className={styles.heroStatNumber}>2</div>
-              <div className={styles.heroStatLabel}>{t('guide.platforms')}</div>
+              <div className={styles.heroStatLabel}>{t("guide.platforms")}</div>
             </div>
           </div>
         </div>
 
         <div className={styles.heroScrollHint}>
-          <span>{t('guide.scrollHint')}</span>
+          <span>{t("guide.scrollHint")}</span>
           <div className={styles.scrollLine} />
         </div>
       </section>
@@ -1008,7 +1020,7 @@ export default function GuidePage() {
             onClick={() => scrollTo("summary")}
           >
             <span>📋</span>
-            <span>{t('guide.indexBtn')}</span>
+            <span>{t("guide.indexBtn")}</span>
           </button>
         </div>
       </div>
@@ -1017,7 +1029,7 @@ export default function GuidePage() {
       <div className={styles.guideLayout}>
         {/* Sidebar TOC */}
         <aside className={styles.sidebar}>
-          <div className={styles.sidebarTitle}>{t('guide.sidebarTitle')}</div>
+          <div className={styles.sidebarTitle}>{t("guide.sidebarTitle")}</div>
           <ul className={styles.tocList}>
             {CATEGORIES.map((cat) => (
               <li key={cat.id} className={styles.tocItem}>
@@ -1034,7 +1046,6 @@ export default function GuidePage() {
                 </a>
               </li>
             ))}
-          
           </ul>
         </aside>
 
@@ -1063,10 +1074,10 @@ export default function GuidePage() {
                 <SlideCard
                   key={i}
                   slide={slide}
-                  whyLabel={t('guide.whyLabel')}
-                  decisionsLabel={t('guide.decisionsLabel')}
-                  sysElemLabel={t('guide.sysElemLabel') || 'System Element'}
-                  sysDescLabel={t('guide.sysDescLabel') || 'Description'}
+                  whyLabel={t("guide.whyLabel")}
+                  decisionsLabel={t("guide.decisionsLabel")}
+                  sysElemLabel={t("guide.sysElemLabel") || "System Element"}
+                  sysDescLabel={t("guide.sysDescLabel") || "Description"}
                 />
               ))}
 
@@ -1096,22 +1107,26 @@ export default function GuidePage() {
           {/* ── Summary Index ─────────────────────── */}
           <section id="section-summary" className={styles.summarySection}>
             <div className={styles.categoryHeader}>
-              <div className={styles.categoryBadge}>{t('guide.summaryBadge')}</div>
+              <div className={styles.categoryBadge}>
+                {t("guide.summaryBadge")}
+              </div>
               <h2 className={styles.categoryTitle}>
-                <span className={styles.categoryTitleAccent}>{t('guide.summaryTitle1')}</span>{" "}
-                {t('guide.summaryTitle2')}
+                <span className={styles.categoryTitleAccent}>
+                  {t("guide.summaryTitle1")}
+                </span>{" "}
+                {t("guide.summaryTitle2")}
               </h2>
               <p className={styles.categoryDescription}>
-                {t('guide.summaryDesc')}
+                {t("guide.summaryDesc")}
               </p>
             </div>
 
             <table className={styles.summaryTable}>
               <thead>
                 <tr>
-                  <th>{t('guide.tableNum')}</th>
-                  <th>{t('guide.tableCategory')}</th>
-                  <th>{t('guide.tableTitle')}</th>
+                  <th>{t("guide.tableNum")}</th>
+                  <th>{t("guide.tableCategory")}</th>
+                  <th>{t("guide.tableTitle")}</th>
                 </tr>
               </thead>
               <tbody>
