@@ -2,23 +2,25 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import styles from './Marketplace.module.css';
+import { useLanguage } from '../i18n/LanguageContext';
 
-const categories = ['Tous', 'Nourriture', 'Jouets', 'Accessoires', 'Soins', 'Cages'];
-
-const products = [
-  { id: 1, name: 'Croquettes Premium Chien', cat: 'Nourriture', price: 2800, originalPrice: 3200, rating: 4.8, reviews: 124, image: '/product-croquettes.png', badge: 'Best-seller' },
-  { id: 2, name: 'Jouet Interactif Chat', cat: 'Jouets', price: 1200, originalPrice: null, rating: 4.6, reviews: 89, image: '/product-cat-toy.png', badge: 'Nouveau' },
-  { id: 3, name: 'Collier GPS Smart', cat: 'Accessoires', price: 4500, originalPrice: 5500, rating: 4.9, reviews: 213, image: '/product-gps-collar.png', badge: 'Tech' },
-  { id: 4, name: 'Shampooing Anti-puces', cat: 'Soins', price: 850, originalPrice: null, rating: 4.5, reviews: 67, image: '/product-shampoo.png', badge: null },
-  { id: 5, name: 'Cage Lapins XL', cat: 'Cages', price: 6800, originalPrice: 7500, rating: 4.7, reviews: 45, image: '/product-rabbit-cage.png', badge: 'Promo' },
-  { id: 6, name: 'Pâtée Chaton Premium', cat: 'Nourriture', price: 650, originalPrice: null, rating: 4.8, reviews: 158, image: '/product-cat-food.png', badge: 'Populaire' },
+const productImages = [
+  '/product-croquettes.png',
+  '/product-cat-toy.png',
+  '/product-gps-collar.png',
+  '/product-shampoo.png',
+  '/product-rabbit-cage.png',
+  '/product-cat-food.png',
 ];
+const productPrices = [2800, 1200, 4500, 850, 6800, 650];
+const productOriginalPrices = [3200, null, 5500, null, 7500, null];
+const productRatings = [4.8, 4.6, 4.9, 4.5, 4.7, 4.8];
+const productReviews = [124, 89, 213, 67, 45, 158];
 
-function ProductCard({ product }) {
+function ProductCard({ product, index, addToCart, added, priceLabel }) {
   const [inCart, setInCart] = useState(false);
-  const discount = product.originalPrice
-    ? Math.round((1 - product.price / product.originalPrice) * 100)
-    : null;
+  const origPrice = productOriginalPrices[index];
+  const discount = origPrice ? Math.round((1 - productPrices[index] / origPrice) * 100) : null;
 
   return (
     <div className={styles.productCard}>
@@ -30,7 +32,7 @@ function ProductCard({ product }) {
       )}
       <div className={styles.productImage}>
         <Image
-          src={product.image}
+          src={productImages[index]}
           alt={product.name}
           width={200}
           height={200}
@@ -41,34 +43,47 @@ function ProductCard({ product }) {
       <div className={styles.productCat}>{product.cat}</div>
       <div style={{ display: 'flex', gap: '3px', alignItems: 'center', margin: '4px 0' }}>
         {[1,2,3,4,5].map((n) => (
-          <svg key={n} width="10" height="10" viewBox="0 0 24 24" fill={n <= Math.round(product.rating) ? '#F39C12' : '#ddd'}>
+          <svg key={n} width="10" height="10" viewBox="0 0 24 24" fill={n <= Math.round(productRatings[index]) ? '#F39C12' : '#ddd'}>
             <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
           </svg>
         ))}
-        <span style={{ fontSize: '0.7rem', color: '#999', marginLeft: '4px' }}>({product.reviews})</span>
+        <span style={{ fontSize: '0.7rem', color: '#999', marginLeft: '4px' }}>({productReviews[index]})</span>
       </div>
       <div className={styles.priceRow}>
-        <span className={styles.price}>{product.price.toLocaleString()} DA</span>
-        {product.originalPrice && (
-          <span className={styles.originalPrice}>{product.originalPrice.toLocaleString()} DA</span>
+        <span className={styles.price}>{productPrices[index].toLocaleString()} DA</span>
+        {origPrice && (
+          <span className={styles.originalPrice}>{origPrice.toLocaleString()} DA</span>
         )}
       </div>
       <button
         className={`${styles.addBtn} ${inCart ? styles.addBtnActive : ''}`}
         onClick={() => setInCart(!inCart)}
       >
-        {inCart ? '✓ Ajouté' : '+ Panier'}
+        {inCart ? added : addToCart}
       </button>
     </div>
   );
 }
 
 export default function Marketplace() {
-  const [activecat, setActiveCat] = useState('Tous');
+  const { t } = useLanguage();
+  const categories = t('marketplace.categories');
+  const products = t('marketplace.products');
+  const trust = t('marketplace.trust');
 
-  const filtered = activecat === 'Tous'
-    ? products
-    : products.filter((p) => p.cat === activecat);
+  const [activecat, setActiveCat] = useState(0); // index into categories
+
+  const allLabel = Array.isArray(categories) ? categories[0] : 'All';
+  const filtered = Array.isArray(products)
+    ? (activecat === 0 ? products : products.filter((p) => p.cat === (Array.isArray(categories) ? categories[activecat] : '')))
+    : [];
+
+  const trustIcons = [
+    <svg key="del" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#21C1D6" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="3" width="15" height="13" rx="2" /><path d="M16 8h4l3 3v5h-7V8z" /><circle cx="5.5" cy="18.5" r="2.5" /><circle cx="18.5" cy="18.5" r="2.5" /></svg>,
+    <svg key="pay" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#21C1D6" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>,
+    <svg key="cert" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2ECC71" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><path d="M22 4L12 14.01l-3-3" /></svg>,
+    <svg key="ret" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#21C1D6" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M1 4v10h10M23 20V10H13" /><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10M23 14l-4.64 4.36A9 9 0 0 1 3.51 15" /></svg>,
+  ];
 
   return (
     <section className={`section ${styles.marketplace}`} id="marketplace">
@@ -76,35 +91,36 @@ export default function Marketplace() {
 
       <div className="container">
         <div className={styles.header}>
-          <div className="section-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#21C1D6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg> Marketplace</div>
+          <div className="section-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#21C1D6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
+            {t('marketplace.label')}
+          </div>
           <h2 className="section-title">
-            Tout pour votre animal, <span>livré chez vous</span>
+            {t('marketplace.title1')} <span>{t('marketplace.title2')}</span>
           </h2>
           <p className="section-subtitle" style={{ textAlign: 'center' }}>
-            Des centaines de produits sélectionnés par nos vétérinaires partenaires. Nourriture, jouets, accessoires et soins.
+            {t('marketplace.subtitle')}
           </p>
         </div>
 
-        {/* Category filters */}
-        
-
         {/* Product grid */}
         <div className={styles.productGrid}>
-          {filtered.map((p) => (
-            <ProductCard key={p.id} product={p} />
+          {filtered.map((p, i) => (
+            <ProductCard
+              key={i}
+              product={p}
+              index={activecat === 0 ? i : i}
+              addToCart={t('marketplace.addToCart')}
+              added={t('marketplace.added')}
+            />
           ))}
         </div>
 
         {/* Trust badges */}
         <div className={styles.trustBadges}>
-          {[
-            { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#21C1D6" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="3" width="15" height="13" rx="2" /><path d="M16 8h4l3 3v5h-7V8z" /><circle cx="5.5" cy="18.5" r="2.5" /><circle cx="18.5" cy="18.5" r="2.5" /></svg>, title: 'Livraison rapide', desc: '24-48h en Algérie' },
-            { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#21C1D6" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>, title: 'Paiement sécurisé', desc: 'CIB, Edahabia, Cash' },
-            { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2ECC71" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><path d="M22 4L12 14.01l-3-3" /></svg>, title: 'Vendeurs certifiés', desc: 'Validés par Vetop' },
-            { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#21C1D6" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M1 4v10h10M23 20V10H13" /><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10M23 14l-4.64 4.36A9 9 0 0 1 3.51 15" /></svg>, title: 'Retour facile', desc: '7 jours garantis' },
-          ].map((b) => (
-            <div key={b.title} className={styles.trustBadge}>
-              <span className={styles.trustIcon}>{b.icon}</span>
+          {Array.isArray(trust) && trust.map((b, i) => (
+            <div key={i} className={styles.trustBadge}>
+              <span className={styles.trustIcon}>{trustIcons[i]}</span>
               <div>
                 <div className={styles.trustTitle}>{b.title}</div>
                 <div className={styles.trustDesc}>{b.desc}</div>

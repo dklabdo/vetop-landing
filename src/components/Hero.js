@@ -2,6 +2,7 @@
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import styles from './Hero.module.css';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const PawPrint = ({ size = 24, opacity = 0.15, style }) => (
   <svg width={size} height={size} viewBox="0 0 38 38" fill="none" style={{ opacity, ...style }}>
@@ -30,7 +31,7 @@ const PhoneMockup = () => (
       <div className={styles.phoneScreen}>
         <Image
           src="/app-screen.png"
-          alt="Vetop mobile app - Welcome screen"
+          alt="Vetop mobile app"
           width={280}
           height={560}
           className={styles.screenImage}
@@ -42,6 +43,9 @@ const PhoneMockup = () => (
 );
 
 export default function Hero() {
+  const { t } = useLanguage();
+  const stats = t('hero.stats');
+
   return (
     <section className={styles.hero} id="hero">
       {/* Background blobs */}
@@ -66,33 +70,27 @@ export default function Hero() {
               <ellipse cx="31" cy="15" rx="3.5" ry="4.5" fill="#21C1D6"/>
               <path d="M19 13C11 13 8 19 9 25C10 31 14 33 19 33C24 33 28 31 29 25C30 19 27 13 19 13Z" fill="#21C1D6"/>
             </svg>
-            Plateforme N°1 en Algérie
+            {t('hero.badge')}
           </div>
 
           <h1 className={`${styles.heading} animate-fade-up delay-100`} style={{ opacity: 0, animationFillMode:'forwards' }}>
-            Votre animal mérite{' '}
-            <span className="gradient-text">les meilleurs soins</span>
+            {t('hero.title1')}{' '}
+            <span className="gradient-text">{t('hero.title2')}</span>
           </h1>
 
           <p className={`${styles.subtext} animate-fade-up delay-200`} style={{ opacity: 0, animationFillMode:'forwards' }}>
-            Vetop centralise la recherche de vétérinaires, la prise de rendez-vous, la réservation d'hôtels pour animaux et une marketplace de produits — tout dans une seule application.
+            {t('hero.subtitle')}
           </p>
 
           <div className={`${styles.ctas} animate-fade-up delay-300`} style={{ opacity: 0, animationFillMode:'forwards' }}>
             <a href="/download" className="btn-primary">
-              <span>Télécharger l'app</span>
+              <span>{t('hero.cta')}</span>
             </a>
-           
           </div>
 
           {/* Stats */}
           <div className={`${styles.stats} animate-fade-up delay-400`} style={{ opacity: 0, animationFillMode:'forwards' }}>
-            {[
-              { value: '500+', label: 'Vétérinaires' },
-              { value: '50K+', label: 'Propriétaires' },
-              { value: '200+', label: 'Hôtels animaux' },
-              { value: '4.9★', label: 'Note app' },
-            ].map((s) => (
+            {Array.isArray(stats) && stats.map((s) => (
               <div key={s.label} className={styles.stat}>
                 <div className={styles.statValue}>{s.value}</div>
                 <div className={styles.statLabel}>{s.label}</div>
@@ -108,22 +106,22 @@ export default function Hero() {
             {/* Floating cards */}
             <FloatingCard
               icon={<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="#2ECC71" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/><circle cx="12" cy="12" r="10" stroke="#2ECC71" strokeWidth="2"/></svg>}
-              label="RDV confirmé"
-              value="Dr. Benali · 10h00"
+              label={t('hero.card1Label')}
+              value={t('hero.card1Value')}
               style={{ top: '12%', left: '-90px' }}
               className={`${styles.floatCardAbs} animate-float`}
             />
             <FloatingCard
               icon={<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4H6z" stroke="#21C1D6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><path d="M3 6h18" stroke="#21C1D6" strokeWidth="2"/><path d="M16 10a4 4 0 01-8 0" stroke="#21C1D6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>}
-              label="Commande livrée"
-              value="Croquettes Premium"
+              label={t('hero.card2Label')}
+              value={t('hero.card2Value')}
               style={{ bottom: '20%', left: '-80px' }}
               className={`${styles.floatCardAbs} animate-float-reverse`}
             />
             <FloatingCard
               icon={<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke="#F4A523" strokeWidth="2" fill="#F4A523" strokeLinejoin="round"/></svg>}
-              label="Avis client"
-              value="Excellent service!"
+              label={t('hero.card3Label')}
+              value={t('hero.card3Value')}
               style={{ top: '30%', right: '-85px' }}
               className={`${styles.floatCardAbs} animate-float delay-300`}
             />

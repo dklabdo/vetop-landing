@@ -1,7 +1,17 @@
 'use client';
 import styles from './Download.module.css';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function Download() {
+  const { t } = useLanguage();
+  const features = t('download.features');
+
+  const featureIcons = [
+    <svg key="free" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2ECC71" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><path d="M22 4L12 14.01l-3-3" /></svg>,
+    <svg key="secure" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#21C1D6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>,
+    <svg key="avail" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F39C12" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" /></svg>,
+  ];
+
   return (
     <section className={`section ${styles.download}`} id="download">
       <div className="container">
@@ -10,14 +20,14 @@ export default function Download() {
           <div className={styles.left}>
             <div className="section-label" style={{ alignSelf: 'flex-start' }}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#21C1D6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" /><path d="M12 18h.01" /></svg>
-              Disponible maintenant
+              {t('download.label')}
             </div>
             <h2 className={styles.heading}>
-              Téléchargez <span className="gradient-text">Vetop</span><br />
-              et prenez soin de votre animal dès aujourd'hui
+              {t('download.heading1')} <span className="gradient-text">Vetop</span><br />
+              {t('download.heading2')}
             </h2>
             <p className={styles.desc}>
-              Rejoignez plus de 50 000 propriétaires qui font confiance à Vetop pour la santé et le bien-être de leurs animaux.
+              {t('download.desc')}
             </p>
 
             <div className={styles.storeBtns}>
@@ -28,8 +38,8 @@ export default function Download() {
                   </svg>
                 </div>
                 <div>
-                  <div className={styles.storeBtnSub}>Télécharger sur</div>
-                  <div className={styles.storeBtnMain}>App Store</div>
+                  <div className={styles.storeBtnSub}>{t('download.appStoreSub')}</div>
+                  <div className={styles.storeBtnMain}>{t('download.appStoreMain')}</div>
                 </div>
               </a>
               <a href="#" className={styles.storeBtn}>
@@ -39,21 +49,17 @@ export default function Download() {
                   </svg>
                 </div>
                 <div>
-                  <div className={styles.storeBtnSub}>Disponible sur</div>
-                  <div className={styles.storeBtnMain}>Google Play</div>
+                  <div className={styles.storeBtnSub}>{t('download.playStoreSub')}</div>
+                  <div className={styles.storeBtnMain}>{t('download.playStoreMain')}</div>
                 </div>
               </a>
             </div>
 
             <div className={styles.features}>
-              {[
-                { icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2ECC71" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><path d="M22 4L12 14.01l-3-3" /></svg>, text: 'Gratuit pour les propriétaires' },
-                { icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#21C1D6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>, text: 'Données sécurisées et confidentielles' },
-                { icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F39C12" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" /></svg>, text: 'Disponible sur Android et iOS' },
-              ].map((f) => (
-                <div key={f.text} className={styles.featureItem}>
-                  <span>{f.icon}</span>
-                  <span>{f.text}</span>
+              {Array.isArray(features) && features.map((text, i) => (
+                <div key={i} className={styles.featureItem}>
+                  <span>{featureIcons[i]}</span>
+                  <span>{text}</span>
                 </div>
               ))}
             </div>
@@ -82,18 +88,23 @@ export default function Download() {
                           </defs>
                         </svg>
                         <div className={styles.splashAppName}>Vetop</div>
-                        <div className={styles.splashTagline}>La santé animale simplifiée</div>
+                        <div className={styles.splashTagline}>{t('download.tagline')}</div>
                       </div>
 
                       <div className={styles.splashFeatures}>
-                        {[<><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{verticalAlign:'middle',marginRight:3}}><path d="M4.8 2.3A2 2 0 0 0 3 4.5v3.8a7 7 0 0 0 14 0V4.5a2 2 0 0 0-1.8-2.2" /><circle cx="18" cy="18" r="1.5" /></svg>Vétérinaires</>, <><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{verticalAlign:'middle',marginRight:3}}><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4" /></svg>Hôtels</>, <><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{verticalAlign:'middle',marginRight:3}}><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6z" /><path d="M3 6h18" /></svg>Marketplace</>, <><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{verticalAlign:'middle',marginRight:3}}><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>Blog</>].map((f, i) => (
+                        {[
+                          <><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{verticalAlign:'middle',marginRight:3}}><path d="M4.8 2.3A2 2 0 0 0 3 4.5v3.8a7 7 0 0 0 14 0V4.5a2 2 0 0 0-1.8-2.2" /><circle cx="18" cy="18" r="1.5" /></svg>{t('nav.vets')}</>,
+                          <><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{verticalAlign:'middle',marginRight:3}}><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4" /></svg>{t('services.items') && Array.isArray(t('services.items')) ? t('services.items')[2]?.title : 'Hotels'}</>,
+                          <><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{verticalAlign:'middle',marginRight:3}}><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6z" /><path d="M3 6h18" /></svg>{t('nav.marketplace')}</>,
+                          <><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{verticalAlign:'middle',marginRight:3}}><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>{t('nav.blog')}</>,
+                        ].map((f, i) => (
                           <div key={i} className={styles.splashFeature}>{f}</div>
                         ))}
                       </div>
 
                       <div className={styles.splashCta}>
-                        <div className={styles.splashBtn}>Commencer →</div>
-                        <div className={styles.splashSignin}>J'ai déjà un compte</div>
+                        <div className={styles.splashBtn}>{t('download.startBtn')}</div>
+                        <div className={styles.splashSignin}>{t('download.alreadyAccount')}</div>
                       </div>
                     </div>
                   </div>
@@ -103,11 +114,11 @@ export default function Download() {
               {/* Floating badges */}
               <div className={`${styles.badge1} animate-float`}>
                 <span><svg width="14" height="14" viewBox="0 0 24 24" fill="#F4A523" stroke="#F4A523" strokeWidth="2" strokeLinejoin="round" style={{verticalAlign:'middle',marginRight:4}}><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" /></svg>4.9</span>
-                <span>50K+ avis</span>
+                <span>{t('download.reviews')}</span>
               </div>
               <div className={`${styles.badge2} animate-float-reverse`}>
                 <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{verticalAlign:'middle',marginRight:4}}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg></span>
-                <span>100K+ téléchargements</span>
+                <span>{t('download.downloads')}</span>
               </div>
             </div>
           </div>

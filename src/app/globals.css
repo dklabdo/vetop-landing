@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&family=Cairo:wght@400;600;700;800;900&display=swap');
 @import "tailwindcss";
 
 @tailwind utilities;
@@ -283,4 +283,29 @@ body {
   padding: 5px 14px;
   border-radius: 50px;
   border: 1px solid rgba(33,193,214,0.2);
+}
+
+/* ── Arabic language (Cairo font + RTL adjustments) ── */
+body.lang-ar {
+  font-family: 'Cairo', 'Nunito', sans-serif;
+}
+
+/* Flip flex direction labels/buttons in RTL */
+[dir='rtl'] .section-label {
+  flex-direction: row-reverse;
+  align-self: flex-start;
+}
+
+/* Text alignment for RTL */
+[dir='rtl'] .section-subtitle {
+  text-align: right;
+}
+
+[dir='rtl'] .section-title {
+  text-align: right;
+}
+
+/* Badge text alignment */
+[dir='rtl'] .badge {
+  flex-direction: row-reverse;
 }

@@ -1,15 +1,12 @@
 'use client';
 import Image from 'next/image';
 import styles from './Footer.module.css';
-
-const footerLinks = {
-  Services: ['Vétérinaires', 'Prise de RDV', 'Consultation en ligne', 'Hôtels animaux', 'Marketplace', 'Blog'],
-  Professionnels: ['Rejoindre en tant que vétérinaire', 'Devenir vendeur', 'Gérer un hôtel animaux', 'Dashboard pro', 'Tarification pro'],
-  Vetop: ['À propos', 'Carrières', 'Presse', 'Blog', 'Contact', 'Partenaires'],
-  Légal: ['Conditions d\'utilisation', 'Politique de confidentialité', 'Cookies', 'Mentions légales'],
-};
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function Footer() {
+  const { t } = useLanguage();
+  const links = t('footer.links');
+
   return (
     <footer className={styles.footer} id="contact">
       <div className="container">
@@ -17,11 +14,10 @@ export default function Footer() {
         <div className={styles.top}>
           <div className={styles.brand}>
             <div className={styles.logo}>
-              
-             <Image src="/logo-vetop.png" alt="Vetop" width={80} height={55} />
+              <Image src="/logo-vetop.png" alt="Vetop" width={80} height={55} />
             </div>
             <p className={styles.tagline}>
-              La plateforme digitale de référence pour les services vétérinaires et la marketplace animaux en Algérie.
+              {t('footer.tagline')}
             </p>
             <div className={styles.socials}>
               {['Facebook', 'Instagram', 'Twitter', 'LinkedIn'].map((s) => (
@@ -32,20 +28,20 @@ export default function Footer() {
             </div>
             {/* Newsletter */}
             <div className={styles.newsletter}>
-              <div className={styles.newsletterTitle}>Restez informé</div>
+              <div className={styles.newsletterTitle}>{t('footer.newsletter')}</div>
               <div className={styles.newsletterInput}>
-                <input type="email" placeholder="Votre email" className={styles.input} />
-                <button className={styles.subBtn}>S'abonner</button>
+                <input type="email" placeholder={t('footer.emailPlaceholder')} className={styles.input} />
+                <button className={styles.subBtn}>{t('footer.subscribe')}</button>
               </div>
             </div>
           </div>
 
           <div className={styles.links}>
-            {Object.entries(footerLinks).map(([cat, items]) => (
+            {links && typeof links === 'object' && Object.entries(links).map(([cat, items]) => (
               <div key={cat} className={styles.linkCol}>
                 <div className={styles.colTitle}>{cat}</div>
                 <ul className={styles.linkList}>
-                  {items.map((item) => (
+                  {Array.isArray(items) && items.map((item) => (
                     <li key={item}>
                       <a href="#" className={styles.link}>{item}</a>
                     </li>
@@ -56,18 +52,10 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Store buttons */}
-        
-
         {/* Bottom */}
         <div className={styles.bottom}>
           <div className={styles.copyright}>
-            © 2026 Vetop. Tous droits réservés. 
-          </div>
-          <div className={styles.langs}>
-            <a href="#" className={styles.lang}>FR Français</a>
-            <a href="#" className={styles.lang}>AR العربية</a>
-            <a href="#" className={styles.lang}>EN English</a>
+            {t('footer.copyright')}
           </div>
         </div>
       </div>

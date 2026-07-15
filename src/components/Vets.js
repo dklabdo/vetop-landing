@@ -1,5 +1,6 @@
 'use client';
 import styles from './Vets.module.css';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const VetIcon = ({ type }) => {
   const icons = {
@@ -11,19 +12,10 @@ const VetIcon = ({ type }) => {
   return icons[type] || icons.stethoscope;
 };
 
-const vets = [
-  { name: 'Dr. Karim Benali', spec: 'Médecin généraliste', rating: 4.9, reviews: 248, distance: '0.5 km', iconType: 'stethoscope', available: true },
-  { name: 'Dr. Sara Mansouri', spec: 'Chirurgienne vétérinaire', rating: 4.8, reviews: 195, distance: '1.2 km', iconType: 'surgeon', available: true },
-  { name: 'Dr. Yacine Hadj', spec: 'Dermatologue animalier', rating: 4.7, reviews: 130, distance: '2.3 km', iconType: 'microscope', available: false },
-  { name: 'Dr. Amina Chekroun', spec: 'Ophtalmologue', rating: 4.9, reviews: 310, distance: '0.8 km', iconType: 'eye', available: true },
-];
-
-const steps = [
-  { num: '01', title: 'Recherchez', desc: 'Entrez votre localisation et filtrez par spécialité ou disponibilité.' },
-  { num: '02', title: 'Choisissez', desc: 'Consultez les profils, les avis et les horaires des vétérinaires.' },
-  { num: '03', title: 'Réservez', desc: 'Choisissez une date, une heure et confirmez votre rendez-vous.' },
-  { num: '04', title: 'Consultez', desc: 'Rencontrez votre vétérinaire en clinique ou en ligne.' },
-];
+const iconTypes = ['stethoscope', 'surgeon', 'microscope', 'eye'];
+const ratings = [4.9, 4.8, 4.7, 4.9];
+const reviewCounts = [248, 195, 130, 310];
+const distances = ['0.5 km', '1.2 km', '2.3 km', '0.8 km'];
 
 function StarRating({ rating }) {
   return (
@@ -39,6 +31,11 @@ function StarRating({ rating }) {
 }
 
 export default function Vets() {
+  const { t } = useLanguage();
+  const steps = t('vets.steps');
+  const tags = t('vets.tags');
+  const vets = t('vets.vets');
+
   return (
     <section className={`section ${styles.vets}`} id="vets">
       <div className={`${styles.blob1} bg-blob`} style={{ width: 400, height: 400, background: 'radial-gradient(circle, rgba(46,204,113,0.15), transparent 70%)', top: -100, right: -100 }}></div>
@@ -46,16 +43,19 @@ export default function Vets() {
         <div className={styles.inner}>
           {/* Left */}
           <div className={styles.left}>
-            <div className="section-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#21C1D6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4.8 2.3A2 2 0 0 0 3 4.5v3.8a7 7 0 0 0 14 0V4.5a2 2 0 0 0-1.8-2.2M10 15v1a4 4 0 0 0 4 4h1a2 2 0 0 0 2-2v-1a3 3 0 0 0-3-3" /><circle cx="18" cy="18" r="1.5" fill="#21C1D6" /></svg> Réseau Vétérinaire</div>
+            <div className="section-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#21C1D6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4.8 2.3A2 2 0 0 0 3 4.5v3.8a7 7 0 0 0 14 0V4.5a2 2 0 0 0-1.8-2.2M10 15v1a4 4 0 0 0 4 4h1a2 2 0 0 0 2-2v-1a3 3 0 0 0-3-3" /><circle cx="18" cy="18" r="1.5" fill="#21C1D6" /></svg>
+              {t('vets.label')}
+            </div>
             <h2 className="section-title">
-              Trouvez le <span>vétérinaire idéal</span> en quelques secondes
+              {t('vets.title1')} <span>{t('vets.title2')}</span> {t('vets.title3')}
             </h2>
             <p className="section-subtitle">
-              Accédez à un réseau de plus de 500 vétérinaires certifiés. Consultez leurs profils détaillés, leurs spécialités et réservez en ligne.
+              {t('vets.subtitle')}
             </p>
 
             <div className={styles.steps}>
-              {steps.map((s, i) => (
+              {Array.isArray(steps) && steps.map((s) => (
                 <div key={s.num} className={styles.step}>
                   <div className={styles.stepNum}>{s.num}</div>
                   <div>
@@ -67,8 +67,8 @@ export default function Vets() {
             </div>
 
             <div className={styles.tags}>
-              {['Généraliste', 'Chirurgien', 'Dermatologue', 'Ophtalmologue', 'Cardiologue', 'Dentiste', 'Nutritionniste'].map((t) => (
-                <span key={t} className={styles.tag}>{t}</span>
+              {Array.isArray(tags) && tags.map((tag) => (
+                <span key={tag} className={styles.tag}>{tag}</span>
               ))}
             </div>
           </div>
@@ -76,24 +76,30 @@ export default function Vets() {
           {/* Right — vet cards */}
           <div className={styles.right}>
             <div className={styles.vetGrid}>
-              {vets.map((v, i) => (
-                <div key={v.name} className={`${styles.vetCard} ${i % 2 === 1 ? styles.offset : ''}`}>
+              {Array.isArray(vets) && vets.map((v, i) => (
+                <div key={i} className={`${styles.vetCard} ${i % 2 === 1 ? styles.offset : ''}`}>
                   <div className={styles.vetAvatarWrap}>
-                    <div className={styles.vetAvatar}><VetIcon type={v.iconType} /></div>
+                    <div className={styles.vetAvatar}><VetIcon type={iconTypes[i]} /></div>
                     {v.available && <div className={styles.availableDot}></div>}
                   </div>
                   <div className={styles.vetName}>{v.name}</div>
                   <div className={styles.vetSpec}>{v.spec}</div>
-                  <StarRating rating={v.rating} />
+                  <StarRating rating={ratings[i]} />
                   <div className={styles.vetMeta}>
-                    <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#669999" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{verticalAlign:'middle',marginRight:3}}><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>{v.reviews} avis</span>
-                    <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#669999" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{verticalAlign:'middle',marginRight:3}}><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>{v.distance}</span>
+                    <span>
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#669999" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{verticalAlign:'middle',marginRight:3}}><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+                      {reviewCounts[i]} {t('vets.reviews')}
+                    </span>
+                    <span>
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#669999" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{verticalAlign:'middle',marginRight:3}}><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
+                      {distances[i]}
+                    </span>
                   </div>
                   <div className={`${styles.availability} ${v.available ? styles.available : styles.unavailable}`}>
-                    {v.available ? '✓ Disponible aujourd\'hui' : '✗ Prochain dispo: Demain'}
+                    {v.available ? t('vets.availableToday') : t('vets.nextAvailable')}
                   </div>
                   {v.available && (
-                    <button className={styles.rdvBtn}>Prendre RDV</button>
+                    <button className={styles.rdvBtn}>{t('vets.bookBtn')}</button>
                   )}
                 </div>
               ))}

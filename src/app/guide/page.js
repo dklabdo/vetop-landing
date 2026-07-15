@@ -4,23 +4,80 @@ import Image from "next/image";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import styles from "./guide.module.css";
+import { useLanguage } from "../../i18n/LanguageContext";
 
 /* ──────────────────────────────────────────────
-   Content data — structured from the presentation
+   Structural data (images only — text comes from i18n)
    ────────────────────────────────────────────── */
 
-const CATEGORIES = [
-  {
-    id: "overview",
-    label: "Project Overview",
-    icon: "🏠",
-    description:
-      "One ecosystem bringing together every pet-care journey inside one calm, modern interface.",
-    slides: [
-      {
-        number: null,
-        title: "One ecosystem, multiple pet-care journeys",
-        decisions: [
+// Images keyed by category id, then slide index
+const SLIDE_IMAGES = {
+  overview: [
+    ["/product/Group 1171275951.png", "/product/Group 1171275952.png", "/product/Group 1171275953.png"],
+    ["/product/iPhone 16 - 19.png"],
+  ],
+  onboarding: [
+    ["/product/Frame 1171275804.png"],
+    [], [], [], [],
+  ],
+  'account-recovery': [[],],
+  marketplace: [
+    ["/product/Frame 1171275789.png"],
+    ["/product/Frame 1171275790.png"],
+  ],
+  veterinarian: [
+    [],
+    [],
+    ["/product/Frame 1171275792.png"],
+    [],
+  ],
+  home: [
+    ["/product/Frame 1171275798.png"],
+    ["/product/Frame 1171275799.png"],
+  ],
+  community: [[], []],
+  adoption: [
+    ["/product/Frame 1410103540.png"],
+    ["/product/Frame 1410103541.png"],
+  ],
+  'web-platform': [
+    ["/product/appointement-management-1.svg"], // wide
+    [],
+    [],
+    ["/product/customer-management-1.svg"],    // wide
+    ["/product/customer-management-2.svg"],    // wide
+    ["/product/customer-management-3.svg"],    // wide
+    ["/product/customer-management-4.svg"],    // wide
+    [],
+    [],
+    [],
+    [],
+    [],
+    ["/product/customer-management-7.svg"],    // wide
+    [],
+  ],
+};
+
+// Wide slides (desktop screenshots)
+const WIDE_SLIDES = {
+  'web-platform': new Set([0, 3, 4, 5, 6, 12]),
+};
+
+// Slide numbers
+const SLIDE_NUMBERS = {
+  overview: [null, null],
+  onboarding: ['14', '15', '16', '17', '18'],
+  'account-recovery': ['19'],
+  marketplace: ['01', '02'],
+  veterinarian: ['03', '04', '06', '07'],
+  home: ['08', '09'],
+  community: ['10', '11'],
+  adoption: ['12', '13'],
+  'web-platform': ['20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31', '32'],
+};
+
+const test = [
+       { decisions: [
           "Soft teal accents, rounded forms, and pet-led imagery create warmth without losing professionalism.",
           "Each path is structured around obvious actions, fast scanning, and minimal friction.",
           "Services, transactions, and engagement all live inside one coherent product experience.",
@@ -50,7 +107,7 @@ const CATEGORIES = [
             desc: "Services, transactions, and engagement all live inside one coherent product experience.",
           },
         ],
-      },
+      } ,
       {
         number: null,
         title: "Consistency across very different feature types",
@@ -87,8 +144,10 @@ const CATEGORIES = [
           },
         ],
       },
-    ],
-  },
+    
+  
+
+  
   {
     id: "onboarding",
     label: "Onboarding",
@@ -653,9 +712,24 @@ const SUMMARY_INDEX = [
 ];
 
 /* ──────────────────────────────────────────────
+   Category icons (fixed, not translated)
+   ────────────────────────────────────────────── */
+const CATEGORY_ICONS = {
+  overview: '🏠',
+  onboarding: '🚀',
+  'account-recovery': '🔑',
+  marketplace: '🛒',
+  veterinarian: '🩺',
+  home: '📱',
+  community: '🤝',
+  adoption: '🐾',
+  'web-platform': '🖥️',
+};
+
+/* ──────────────────────────────────────────────
    SlideCard component
    ────────────────────────────────────────────── */
-function SlideCard({ slide }) {
+function SlideCard({ slide, whyLabel, decisionsLabel, sysElemLabel, sysDescLabel }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
 
@@ -704,8 +778,8 @@ function SlideCard({ slide }) {
         <table className={styles.systemTable}>
           <thead>
             <tr>
-              <th>System Element</th>
-              <th>Description</th>
+              <th>{sysElemLabel}</th>
+              <th>{sysDescLabel}</th>
             </tr>
           </thead>
           <tbody>
@@ -724,7 +798,7 @@ function SlideCard({ slide }) {
       <div className={styles.slideBody}>
         <div className={styles.slideText}>
           {/* Key Decisions */}
-          <div className={styles.decisionsTitle}>Key Design Decisions</div>
+          <div className={styles.decisionsTitle}>{decisionsLabel}</div>
           <ul className={styles.decisionsList}>
             {slide.decisions.map((d, i) => (
               <li key={i} className={styles.decisionItem}>
@@ -736,15 +810,10 @@ function SlideCard({ slide }) {
 
           {/* Why it matters */}
           <div className={styles.whyBox}>
-            <div className={styles.whyLabel}>Why It Matters</div>
+            <div className={styles.whyLabel}>{whyLabel}</div>
             <div className={styles.whyText}>{slide.why}</div>
           </div>
 
-          {/* Mockup description */}
-          <div className={styles.mockupBox}>
-            <div className={styles.mockupLabel}>Mockup Description</div>
-            <div className={styles.mockupText}>{slide.mockup}</div>
-          </div>
         </div>
 
         {/* Side image (mobile screenshots) */}
@@ -815,9 +884,25 @@ function SlideCard({ slide }) {
    Main Guide Page
    ────────────────────────────────────────────── */
 export default function GuidePage() {
-  const [activeSection, setActiveSection] = useState(CATEGORIES[0].id);
+  const [activeSection, setActiveSection] = useState("overview");
   const [showBackToTop, setShowBackToTop] = useState(false);
   const sectionRefs = useRef({});
+  const { t } = useLanguage();
+
+  // Get translated categories and merge with structural image/number data
+  const translatedCategories = t('guide.categories_data') || [];
+  const CATEGORIES = translatedCategories.map((cat) => ({
+    ...cat,
+    icon: CATEGORY_ICONS[cat.id] || '📄',
+    slides: (cat.slides || []).map((slide, si) => ({
+      ...slide,
+      number: (SLIDE_NUMBERS[cat.id] || [])[si] || null,
+      images: (SLIDE_IMAGES[cat.id] || [])[si] || [],
+      wide: (WIDE_SLIDES[cat.id] || new Set()).has(si),
+    })),
+  }));
+
+  const SUMMARY_INDEX = t('guide.summary_index') || [];
 
   // Scroll-spy: detect which section is in view
   useEffect(() => {
@@ -878,32 +963,29 @@ export default function GuidePage() {
 
         <div className={styles.heroContent}>
           <h1 className={styles.heroTitle}>
-            The Complete <span className={styles.heroTitleAccent}>Vetop</span>{" "}
-            Product Guide
+            {t('guide.heroTitle1')} <span className={styles.heroTitleAccent}>{t('guide.heroTitle2')}</span>
           </h1>
           <p className={styles.heroSubtitle}>
-            Explore every design decision, user flow, and screen — from mobile
-            onboarding to the desktop clinic dashboard. Built for care, trust,
-            and clarity.
+            {t('guide.heroSubtitle')}
           </p>
           <div className={styles.heroStats}>
             <div className={styles.heroStat}>
               <div className={styles.heroStatNumber}>32+</div>
-              <div className={styles.heroStatLabel}>Screens</div>
+              <div className={styles.heroStatLabel}>{t('guide.screens')}</div>
             </div>
             <div className={styles.heroStat}>
               <div className={styles.heroStatNumber}>9</div>
-              <div className={styles.heroStatLabel}>Categories</div>
+              <div className={styles.heroStatLabel}>{t('guide.categories')}</div>
             </div>
             <div className={styles.heroStat}>
               <div className={styles.heroStatNumber}>2</div>
-              <div className={styles.heroStatLabel}>Platforms</div>
+              <div className={styles.heroStatLabel}>{t('guide.platforms')}</div>
             </div>
           </div>
         </div>
 
         <div className={styles.heroScrollHint}>
-          <span>Scroll to explore</span>
+          <span>{t('guide.scrollHint')}</span>
           <div className={styles.scrollLine} />
         </div>
       </section>
@@ -926,7 +1008,7 @@ export default function GuidePage() {
             onClick={() => scrollTo("summary")}
           >
             <span>📋</span>
-            <span>Index</span>
+            <span>{t('guide.indexBtn')}</span>
           </button>
         </div>
       </div>
@@ -935,7 +1017,7 @@ export default function GuidePage() {
       <div className={styles.guideLayout}>
         {/* Sidebar TOC */}
         <aside className={styles.sidebar}>
-          <div className={styles.sidebarTitle}>Overview</div>
+          <div className={styles.sidebarTitle}>{t('guide.sidebarTitle')}</div>
           <ul className={styles.tocList}>
             {CATEGORIES.map((cat) => (
               <li key={cat.id} className={styles.tocItem}>
@@ -978,7 +1060,14 @@ export default function GuidePage() {
               </div>
 
               {cat.slides.map((slide, i) => (
-                <SlideCard key={i} slide={slide} />
+                <SlideCard
+                  key={i}
+                  slide={slide}
+                  whyLabel={t('guide.whyLabel')}
+                  decisionsLabel={t('guide.decisionsLabel')}
+                  sysElemLabel={t('guide.sysElemLabel') || 'System Element'}
+                  sysDescLabel={t('guide.sysDescLabel') || 'Description'}
+                />
               ))}
 
               {/* Image gallery for overview with multiple images */}
@@ -1007,23 +1096,22 @@ export default function GuidePage() {
           {/* ── Summary Index ─────────────────────── */}
           <section id="section-summary" className={styles.summarySection}>
             <div className={styles.categoryHeader}>
-              <div className={styles.categoryBadge}>📋 Reference</div>
+              <div className={styles.categoryBadge}>{t('guide.summaryBadge')}</div>
               <h2 className={styles.categoryTitle}>
-                <span className={styles.categoryTitleAccent}>Summary</span>{" "}
-                Index
+                <span className={styles.categoryTitleAccent}>{t('guide.summaryTitle1')}</span>{" "}
+                {t('guide.summaryTitle2')}
               </h2>
               <p className={styles.categoryDescription}>
-                Complete reference of all screens and features covered in this
-                product guide.
+                {t('guide.summaryDesc')}
               </p>
             </div>
 
             <table className={styles.summaryTable}>
               <thead>
                 <tr>
-                  <th>#</th>
-                  <th>Category</th>
-                  <th>Slide Title</th>
+                  <th>{t('guide.tableNum')}</th>
+                  <th>{t('guide.tableCategory')}</th>
+                  <th>{t('guide.tableTitle')}</th>
                 </tr>
               </thead>
               <tbody>
